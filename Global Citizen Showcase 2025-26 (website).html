@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Citizen Showcase 2025–26 — Farmington Public Schools</title>
+<style>
+  :root{
+    --maroon:#990000; --blue:#1B75BB; --grey:#6a6a6d;
+    --ink:#222220; --paper:#fff; --bg:#fbfbfa; --line:#ececea; --tint:#faf6f6; --blue-tint:#f3f8fc;
+    --font:"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --display:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);}
+  a{color:inherit;}
+
+  .top{background:#fff;border-bottom:1px solid var(--line);padding:13px 30px;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:30;}
+  .top .logo{height:36px;width:auto;display:block;cursor:pointer;}
+  .top .divider{width:1px;height:28px;background:var(--line);}
+  .top b{font-size:15px;font-weight:600;cursor:pointer;}
+  .top .tag{margin-left:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);}
+
+  /* ===== GALLERY ===== */
+  .hero{background:#fff;border-bottom:1px solid var(--line);padding:52px 26px 44px;text-align:center;}
+  .hero h1{font-family:var(--display);font-size:42px;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;}
+  .hero .rule{width:54px;height:3px;background:var(--maroon);margin:0 auto 18px;border-radius:2px;}
+  .hero p{margin:0 auto 26px;max-width:600px;font-size:16px;color:var(--grey);line-height:1.55;}
+  .search{max-width:580px;margin:0 auto;display:flex;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .search:focus-within{border-color:#cfcfcd;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+  .search input{flex:1;border:0;padding:14px 22px;font-size:15.5px;outline:none;background:transparent;}
+  .search button{border:0;background:var(--maroon);color:#fff;padding:0 24px;font-weight:600;font-size:14px;cursor:pointer;}
+
+  .feat{max-width:1160px;margin:30px auto 0;padding:0 30px;}
+  .feat .card{display:grid;grid-template-columns:1fr 1.15fr;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s;}
+  .feat .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.07);}
+  .feat .img{min-height:220px;display:flex;align-items:center;justify-content:center;background:var(--tint);position:relative;}
+  .feat .img .accent{position:absolute;top:0;left:0;bottom:0;width:5px;}
+  .feat .img .mono{font-family:var(--display);font-weight:700;font-size:58px;}
+  .feat .txt{padding:30px 34px;}
+  .feat .kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon);font-weight:700;margin:0 0 10px;}
+  .feat .txt h2{font-family:var(--display);font-size:28px;margin:0 0 6px;}
+  .feat .txt .g{color:var(--grey);font-size:13.5px;margin:0 0 14px;}
+  .feat .txt p{font-size:15px;line-height:1.55;margin:0 0 16px;color:#3a3a38;}
+  .feat .comps span{font-size:11px;background:#fff;border:1px solid var(--line);color:var(--grey);border-radius:11px;padding:4px 10px;font-weight:600;margin:0 6px 6px 0;display:inline-block;}
+  @media (max-width:760px){ .feat .card{grid-template-columns:1fr;} .feat .img{min-height:140px;} }
+
+  .wrap{max-width:1160px;margin:0 auto;padding:26px 30px 0;display:grid;grid-template-columns:236px 1fr;gap:30px;}
+  @media (max-width:820px){ .wrap{grid-template-columns:1fr;} }
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 18px 16px;position:sticky;top:78px;}
+  .panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:18px 0 9px;font-weight:700;}
+  .opt{display:flex;align-items:center;gap:9px;font-size:13.5px;margin:0 0 8px;cursor:pointer;color:#33332f;}
+  .opt input{accent-color:var(--maroon);width:15px;height:15px;cursor:pointer;}
+  .opt .ct{margin-left:auto;color:#bdbdb8;font-size:11.5px;}
+  .clearbtn{margin-top:14px;font-size:13px;color:var(--maroon);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline;}
+  .toolbar{display:flex;align-items:center;gap:12px;margin:2px 0 14px;flex-wrap:wrap;}
+  .count{font-size:14px;color:var(--grey);} .count b{color:var(--ink);}
+  .toolbar .sortwrap{margin-left:auto;font-size:13px;color:var(--grey);display:flex;align-items:center;gap:7px;}
+  .toolbar select{font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;}
+  .activechips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px;}
+  .activechips .ac{font-size:12px;background:var(--tint);color:var(--maroon);border:1px solid #ecd9d9;border-radius:14px;padding:4px 11px;cursor:pointer;font-weight:600;}
+  .activechips .ac:after{content:" ✕";font-size:10px;opacity:.7;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:20px;padding-bottom:10px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:.15s;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08);border-color:#e0e0dc;}
+  .thumb{height:118px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--tint);}
+  .thumb .accent{position:absolute;top:0;left:0;right:0;height:4px;}
+  .thumb .mono{font-family:var(--display);font-weight:700;font-size:30px;}
+  .thumb .lvl{position:absolute;top:9px;right:9px;background:#fff;border:1px solid var(--line);color:var(--grey);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:11px;}
+  .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;}
+  .cbody .subj{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);font-weight:700;margin:0 0 5px;}
+  .cbody h4{font-family:var(--display);font-size:18px;margin:0 0 6px;line-height:1.2;}
+  .cbody .grade{font-size:12.5px;color:var(--grey);margin:0 0 9px;}
+  .cbody .desc{font-size:13.5px;line-height:1.5;color:#4a4a47;margin:0 0 12px;flex:1;}
+  .comps{display:flex;flex-wrap:wrap;gap:5px;}
+  .comps span{font-size:10.5px;background:#fff;border:1px solid var(--line);color:var(--grey);border-radius:10px;padding:3px 8px;font-weight:600;}
+  .view{margin-top:12px;font-size:13px;font-weight:600;color:var(--maroon);}
+  .empty{padding:50px;text-align:center;color:var(--grey);border:1px dashed var(--line);border-radius:12px;}
+
+  /* ===== DETAIL ===== */
+  #detail{max-width:1000px;margin:22px auto;padding:0 30px 50px;display:none;}
+  .back{background:none;border:0;color:var(--maroon);font-size:14px;font-weight:600;cursor:pointer;padding:8px 0;margin:2px 0 8px;}
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .banner{padding:32px 44px 24px;border-bottom:1px solid var(--line);position:relative;}
+  .banner:before{content:"";position:absolute;top:0;left:0;width:6px;height:100%;background:var(--maroon);}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);font-weight:700;margin:0 0 10px;}
+  .banner h1{font-family:var(--display);font-size:36px;line-height:1.08;margin:0;font-weight:700;}
+  .banner .sub{font-family:var(--display);font-style:italic;font-size:20px;margin:6px 0 0;color:var(--grey);}
+  .grade{display:inline-block;margin-top:14px;background:var(--maroon);color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;padding:5px 14px;border-radius:20px;text-transform:uppercase;}
+  .dbody{padding:30px 44px 40px;}
+  .lead{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;align-items:start;}
+  @media (max-width:720px){ .lead{grid-template-columns:1fr;} }
+  h2.sec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin:0 0 10px;font-weight:700;}
+  .narrative p{margin:0 0 13px;font-size:16px;color:#33332f;line-height:1.62;}
+  .eq{background:var(--blue-tint);border:1px solid #e3eef7;border-radius:8px;padding:18px 20px;}
+  .eq h2.sec{color:var(--blue);} .eq ol{margin:0;padding-left:20px;} .eq li{margin:0 0 9px;font-weight:600;color:#1c4a6b;font-size:14.5px;}
+  .photos{margin:30px 0 6px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:140px;gap:11px;}
+  @media (max-width:720px){ .photos{grid-template-columns:1fr 1fr;} .ph.hero{grid-column:span 2;} }
+  .ph{background:var(--tint);border:1px solid var(--line);border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;color:#b6a5a5;font-size:11px;text-align:center;padding:8px;}
+  .ph.hero{grid-row:span 2;}
+  .ph .tag{position:absolute;top:8px;left:8px;background:var(--maroon);color:#fff;font-size:9.5px;letter-spacing:.08em;padding:2px 8px;border-radius:10px;text-transform:uppercase;z-index:2;}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px;}
+  .thumb.photo,.feat .img.photo{background-size:cover;background-position:center;}
+  .cap{font-size:12px;color:var(--grey);margin:8px 2px 0;font-style:italic;}
+  .careers{margin:30px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .careers .head{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-bottom:1px solid var(--line);}
+  .careers .head div{padding:13px 20px;font-weight:700;font-size:14px;}
+  .careers .head .t{color:var(--maroon);} .careers .head .m{color:var(--blue);text-align:right;}
+  .careers .cg{display:grid;grid-template-columns:1.25fr 1fr 1fr;}
+  @media (max-width:720px){ .careers .cg{grid-template-columns:1fr;} }
+  .careers .relevance{padding:18px 20px;font-size:14.5px;color:#3a3a38;border-right:1px solid var(--line);}
+  .careers .clu{padding:18px 20px;border-right:1px solid var(--line);} .careers .clu:last-child{border-right:0;}
+  .careers .clu h3{margin:0 0 8px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--maroon);}
+  .careers .clu ul{margin:0;padding-left:16px;} .careers .clu li{font-size:13.5px;margin:0 0 5px;}
+  .frame{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:8px 0 0;}
+  @media (max-width:720px){ .frame{grid-template-columns:1fr;} }
+  .targets ul{margin:0;padding:0;list-style:none;}
+  .targets li{font-size:15px;margin:0 0 11px;padding-left:24px;position:relative;line-height:1.45;}
+  .targets li:before{content:"\2713";position:absolute;left:0;color:var(--maroon);font-weight:700;}
+  .disp{display:flex;flex-wrap:wrap;gap:9px;}
+  .disp span{background:#fff;border:1.5px solid var(--maroon);color:var(--maroon);border-radius:20px;padding:6px 15px;font-weight:600;font-size:14px;}
+  .vogc{margin:30px 0 0;border:1px solid var(--line);border-radius:10px;padding:22px 24px;}
+  .vogc .badge{display:flex;align-items:center;gap:13px;margin:0 0 16px;}
+  .vogc .ring{width:44px;height:44px;border-radius:50%;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:var(--maroon);font-size:19px;}
+  .vogc .badge b{font-size:14px;letter-spacing:.05em;color:var(--grey);text-transform:uppercase;}
+  .comp{margin:0 0 13px;} .comp b{color:var(--maroon);} .comp p{margin:3px 0 0;font-size:14.5px;color:#3a3a38;}
+  .quotes{margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media (max-width:720px){ .quotes{grid-template-columns:1fr;} }
+  .q{background:var(--blue-tint);border:1px solid #e3eef7;border-radius:12px;padding:18px 20px;position:relative;font-size:15px;font-style:italic;color:#1c4a6b;line-height:1.5;}
+  .q:before{content:"\201C";font-family:var(--display);font-size:42px;color:var(--blue);line-height:0;position:absolute;top:22px;left:12px;opacity:.32;}
+  .q span{display:block;margin-top:10px;font-style:normal;font-size:12px;color:var(--grey);font-weight:600;}
+
+  footer{background:#fff;border-top:1px solid var(--line);text-align:center;padding:24px;font-size:12.5px;color:var(--grey);margin-top:36px;}
+  footer img{height:30px;display:block;margin:0 auto 10px;} footer b{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <img class="logo" src="fps_logo.png" alt="Farmington Public Schools" onclick="goHome()">
+  <span class="divider"></span>
+  <b onclick="goHome()">Global Citizen Showcase</b>
+  <span class="tag">2025–26 · Empowering Global Citizens</span>
+</div>
+
+<div id="gallery">
+  <section class="hero">
+    <h1>Models of Global Citizenship</h1>
+    <div class="rule"></div>
+    <p>Explore exemplary learning from across Farmington Public Schools — searchable by grade, subject, and the Vision of the Global Citizen competencies each project develops.</p>
+    <div class="search"><input id="q" type="text" placeholder="Search projects, subjects, keywords…" autocomplete="off"><button onclick="document.getElementById('q').focus()">Search</button></div>
+  </section>
+  <section class="feat" id="feat"></section>
+  <div class="wrap">
+    <aside><div class="panel">
+      <h3>Grade band</h3><div id="f-band"></div>
+      <h3>VOGC competency</h3><div id="f-comp"></div>
+      <h3>Subject</h3><div id="f-subj"></div>
+      <button class="clearbtn" onclick="clearAll()">Clear all filters</button>
+    </div></aside>
+    <main>
+      <div class="toolbar"><span class="count" id="count"></span>
+        <span class="sortwrap">Sort
+          <select id="sort" onchange="state.sort=this.value;render()">
+            <option value="featured">Featured</option><option value="az">Title A–Z</option>
+            <option value="grade">Grade (low → high)</option><option value="subj">Subject</option>
+          </select></span>
+      </div>
+      <div class="activechips" id="active"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none">No projects match those filters. <a href="#" onclick="clearAll();return false;" style="color:var(--maroon)">Clear filters</a></div>
+    </main>
+  </div>
+</div>
+
+<div id="detail"></div>
+
+<footer>
+  <img src="fps_logo.png" alt="Farmington Public Schools">
+  <b>Empowering Global Citizens</b> · Pioneers · Scholars · Contributors · Citizens
+  <div style="margin-top:8px;opacity:.85">2025–26 Annual Global Citizen Showcase · Prototype. Photos are placeholders; entry copy authored in the showcase publication voice from teacher submissions.</div>
+</footer>
+
+<script>
+const CC={"Self-Aware Individual":"#6d4aa3","Empowered Learner":"#1B75BB","Disciplined Thinker":"#990000","Engaged Collaborator":"#0f8a6d","Civic-Minded Contributor":"#c97a16"};
+const COMP_ORDER=Object.keys(CC);
+// real photos extracted from the submission doc (web-sized), stored in /media
+const MEDIA={
+ "macbeth":["macbeth-1.jpg","macbeth-2.jpg","macbeth-3.jpg"],
+ "vamos-a-bailar":["vamos-a-bailar-1.jpg","vamos-a-bailar-2.jpg","vamos-a-bailar-3.jpg","vamos-a-bailar-4.jpg"],
+ "poetry-of-place":["poetry-of-place-1.jpg","poetry-of-place-2.jpg","poetry-of-place-3.jpg","poetry-of-place-4.jpg"],
+ "college-debt":["college-debt-1.jpg","college-debt-2.jpg","college-debt-3.jpg","college-debt-4.jpg"],
+ "project-paideia":["project-paideia-1.jpg","project-paideia-2.jpg","project-paideia-3.jpg"],
+ "spanish-book-talk":["spanish-book-talk-1.jpg","spanish-book-talk-2.jpg","spanish-book-talk-3.jpg","spanish-book-talk-4.jpg"],
+ "communities-k":["communities-k-1.jpg","communities-k-2.jpg","communities-k-3.jpg","communities-k-4.jpg"],
+ "africa-diverse-continent":["africa-diverse-continent-1.jpg","africa-diverse-continent-2.jpg","africa-diverse-continent-3.jpg"],
+ "space-landers":["space-landers-1.jpg","space-landers-2.jpg","space-landers-3.jpg","space-landers-4.jpg"],
+ "paleontology":["paleontology-1.jpg","paleontology-2.jpg","paleontology-3.jpg","paleontology-4.jpg"],
+ "frogs":["frogs-1.jpg","frogs-2.jpg","frogs-3.jpg","frogs-4.jpg"],
+ "environmental-engineers":["environmental-engineers-1.jpg","environmental-engineers-2.jpg","environmental-engineers-3.jpg","environmental-engineers-4.jpg"]
+};
+
+const ENTRIES=[
+{slug:"macbeth",title:"Macbeth Promptbooks",sub:"Bringing Shakespeare’s Language to the Stage",g:10,subj:"English Language Arts",grade:"Grade 10",featured:true,
+ short:"Sophomores translate close literary analysis into staging decisions, building original promptbooks for scenes of Macbeth.",
+ narrative:["Sophomores in English 200H develop their analytical and creative interpretation skills by building an original promptbook for selected scenes of Shakespeare’s Macbeth. A promptbook—a tool drawn from theatre production—asks students to make intentional decisions about staging, tone, character movement, positioning, and lighting to bring the text to life.","Throughout the unit, students practice, receive targeted feedback, and act out their scenes to test the effectiveness of their creative choices, refining their interpretations along the way. The work culminates in a small-group project in which students design and perform a scene for an authentic audience of their peers, synthesizing literary analysis with creative vision."],
+ eqs:["How do words compel action?","How do Shakespeare’s choices of specific words and images help craft a theme?"],
+ targets:["I can apply reading strategies that make my thinking about my reading visible.","I can analyze how an author’s specific word choices shape the meaning, tone, and style of a text."],
+ comps:[{n:"Disciplined Thinker",d:"Students reason closely with text, turning literary analysis into purposeful creative and performance choices."}],
+ disp:["Creativity","Focus","Logical Reasoning"],
+ relevance:"Reading closely and interpreting with intent powers any field that turns ideas into action — from law and media to theatre and design.",
+ careers:[{label:"Communications & Media",roles:["Author / Writer","Editor","Journalist"]},{label:"Arts & Entertainment",roles:["Theatre Director","Dramaturg","Producer"]}],
+ quotes:[{t:"I like the creative aspect of this work. It’s an interesting way to think about the play, and I like that I can have fun with making it my own.",w:"Student, Grade 10"}]},
+
+{slug:"global-math",title:"Global Math Stories",sub:"The Mathematics Behind a Global Story",g:9,subj:"Mathematics",grade:"Grade 9",
+ short:"Geometry Honors students find the mathematics inside global landmarks and natural phenomena, then design original problems.",
+ narrative:["In this end-of-year project, Geometry Honors students connect a full year of learning to the wider world. Each student selects a narrative from the Global Math Stories collection — topics ranging from the architecture of the Great Pyramid of Cholula in Mexico to the biological patterns of Betta fish in Southeast Asia.","Working through three phases, students first analyze their story to identify embedded mathematics, then move from consumers of information to “mathematical designers,” developing five to ten original, challenging problems built on their chosen learning targets. They present their work alongside a complete answer key that breaks down how geometric principles structure significant global landmarks and natural phenomena."],
+ eqs:["How can geometric principles be used to model significant global landmarks or natural phenomena?","How do the geometric ideas in this course connect to the real world?"],
+ targets:["I can apply Geometry Honors learning targets to model a real-world phenomenon.","I can design and solve original problems that reveal the mathematics within a global story."],
+ comps:[{n:"Disciplined Thinker",d:"Students apply strategic thinking to develop ideas and solve problems."},{n:"Empowered Learner",d:"Students research independently and act as resourceful designers of their own problems."}],
+ disp:["Creativity","Curiosity","Logical Reasoning"],
+ relevance:"Modeling the world with mathematics is the daily work of engineers, scientists, designers, and analysts.",
+ careers:[{label:"STEM & Engineering",roles:["Architect","Civil Engineer","Data Scientist"]},{label:"Design & Planning",roles:["Urban Planner","Industrial Designer","Surveyor"]}],
+ quotes:[{t:"I thought the topic I chose was interesting and that I could create in-depth questions about it rather than being surface-level.",w:"Student, Grade 9"},{t:"This project made me think about the reverse of answering — taking the solution steps and turning that into a prompt, which helped me understand why a solution works.",w:"Student, Grade 9"}]},
+
+{slug:"vamos-a-bailar",title:"¡Vamos a bailar!",sub:"Teaching Culture Through Dance — in Spanish",g:11,subj:"World Language",grade:"Spanish IV",
+ short:"Spanish IV students choreograph an original dance and teach it to peers entirely in Spanish.",
+ narrative:["After studying music and dance from across the Spanish-speaking world, Spanish IV students worked in pairs to choreograph an original dance routine and teach it to their peers. Using commands and unit vocabulary, they scripted their own “dance class.”","The project culminated in the Black Box Theater, where students taught their dances to peers from another Spanish IV class — speaking only in Spanish to guide their partners through each movement and to ask and answer questions, using the language for a real, immersive purpose."],
+ eqs:["How do music and dance express individual and cultural identity?"],
+ targets:["I can use unit grammar and vocabulary to create and teach an original dance to others.","I can speak with appropriate pronunciation, pacing, and intonation to describe the steps of a dance."],
+ comps:[{n:"Engaged Collaborator",d:"Students communicate and create together, teaching peers in an immersive, Spanish-only exchange."},{n:"Self-Aware Individual",d:"Students express identity and build confidence by using language for an authentic purpose."}],
+ disp:["Effective Communication","Confidence","Adaptability"],
+ relevance:"Communicating across languages and cultures opens doors in business, diplomacy, education, and the arts.",
+ careers:[{label:"Global & Public Service",roles:["Interpreter / Translator","Foreign Service Officer","International Business Specialist"]},{label:"Arts & Education",roles:["World Language Teacher","Choreographer","Cultural Program Coordinator"]}],
+ quotes:[{t:"The hardest part was making the dance and trying to be creative — the easy part was understanding the other person, because we could ask questions and get context.",w:"Student, Spanish IV"},{t:"Dance is a fun way for the class to express themselves, telling stories through moves.",w:"Student, Spanish IV"}]},
+
+{slug:"poetry-of-place",title:"The Poetry of Place",sub:"Writing the Natural World",g:8,subj:"English Language Arts",grade:"Grade 8",
+ short:"Eighth graders craft nature poetry through outdoor fieldwork and revision, then share it on a community poetry walk.",
+ narrative:["In “The Poetry of Place,” eighth-grade students investigate the link between their environmental surroundings and their sense of self. They analyze mentor poems to understand how imagery, mood, tone, and structure evoke a vivid sense of location, then move through a full writing process — outdoor fieldwork for sensory observation, drafting, peer reading, and revision — to produce their own nature-inspired poems.","Metacognitive reflection in writing journals and teacher conferences anchors the unit, which concludes with a public exhibition in partnership with the Farmington Land Trust, allowing students to share their finished work through a community poetry walk."],
+ eqs:["How do I use imagery, mood, tone, sound, and structure to bring natural places to life?","Why is it important to notice, appreciate, and share stories about the natural places around us?"],
+ targets:["I can use figurative language, descriptive detail, and sensory language to convey a place in nature.","I can explain and justify the choices I made in the writing process for a specific audience and purpose."],
+ comps:[{n:"Self-Aware Individual",d:"Through reflective writing, students notice their own perspective and grow in identity and well-being."}],
+ disp:["My own sense of Identity","Well-being","Confidence"],
+ relevance:"The ability to observe closely and write with voice serves writers, communicators, naturalists, and educators alike.",
+ careers:[{label:"Communications & Media",roles:["Author / Poet","Editor","Content Writer"]},{label:"Environment & Education",roles:["Naturalist / Interpreter","English Teacher","Park Educator"]}],
+ quotes:[{t:"Working through my nature poem made me feel more calm and focused, and gave me time and space to really get my ideas out on paper in a creative way.",w:"Student, Grade 8"},{t:"Before this project I would have said, ‘I’m not a poetry guy.’ But wow, there is so much more to it. I especially liked working with metaphors — I really found it fun.",w:"Student, Grade 8"}]},
+
+{slug:"college-debt",title:"College Debt Project",sub:"Doing the Math on Life After High School",g:8,subj:"Mathematics",grade:"Grades 7–8 · Algebra",
+ short:"Algebra students use linear equations to weigh the real cost of college and trade school and make informed decisions.",
+ narrative:["In 8th-grade Algebra, students demonstrate self-awareness as they consider how to make informed financial decisions about attending a college or trade school of interest. As part of their linear equations unit, students research the cost of attendance and calculate how many months it would take to pay off the resulting debt.","Analyzing their data, students determine what percentage of an anticipated salary would go toward debt payments and identify where they might be in their repayment journey at a future point. Sharing their work with classmates and families, students build the financial literacy to make sound decisions both now and in the future."],
+ eqs:["How do you plan to balance post-secondary debt repayment with your broader financial objectives?"],
+ targets:["I can construct and solve a linear equation to represent the relationship between time and post-secondary debt.","I can analyze a debt-to-income ratio to make an informed financial choice."],
+ comps:[{n:"Self-Aware Individual",d:"Students assess their own goals and make wise choices by looking at what they can truly afford."},{n:"Empowered Learner",d:"Students use resourcefulness and agency to research schools and gather data."}],
+ disp:["Initiative","Resourcefulness","Confidence"],
+ relevance:"Financial reasoning is a lifelong skill — and the foundation of careers across finance, business, and public planning.",
+ careers:[{label:"Finance",roles:["Financial Advisor","Loan Officer","Accountant"]},{label:"Business & Economics",roles:["Budget Analyst","Economist","Banker"]}],
+ quotes:[]},
+
+{slug:"stars-stripes-seedlings",title:"Stars, Stripes & Seedlings",sub:"Giving Back to Farmington for America’s 250th",g:11,subj:"Science",grade:"Engineering for a Sustainable Future",
+ short:"Students revamp the school greenhouse and grow native plants in service to the community and local trails.",
+ narrative:["With a grant from the Farmington Garden Club, students in Engineering for a Sustainable Future partnered with their teachers, custodial staff, and the community to revamp the greenhouse in the science courtyard — an act of service as Farmington prepares to celebrate America’s 250th birthday.","Applying STEM principles to design sustainable growing systems, students grow native plants donated to the SUN project (Saving Unionville Natives) to help replace invasive mugwort along local trails, and contribute to the Avon/Farmington 250th celebration. The work beautifies the courtyard while connecting students to nature and community."],
+ eqs:["How can we use the theme of ‘America’s 250th Birthday’ to support our community with sustainable engineering practices?"],
+ targets:["I can design and test a sustainable system that applies STEM principles to a real-world environmental challenge.","I can exhibit personal accountability and effective communication while working within a diverse team."],
+ comps:[{n:"Disciplined Thinker",d:"Students think creatively and flexibly to design innovative, sustainable solutions."},{n:"Civic-Minded Contributor",d:"Students contribute to the betterment of their community through service and stewardship."}],
+ disp:["Stewardship","Service","Personal Accountability"],
+ relevance:"Sustainable design and stewardship shape the growing fields of environmental engineering, conservation, and horticulture.",
+ careers:[{label:"Environment & Sustainability",roles:["Environmental Engineer","Sustainability Specialist","Conservation Scientist"]},{label:"Agriculture & Horticulture",roles:["Horticulturist","Landscape Architect","Botanist"]}],
+ quotes:[{t:"Designing the banner for the greenhouse meant a lot to me — I’m passionate about agriculture and art, and I wanted to leave something significant behind as I left for high school.",w:"Eena"},{t:"I contributed by planting native plants for the community. Gardening taught me what I can achieve if I keep trying.",w:"AJ"}]},
+
+{slug:"project-paideia",title:"Project Paideia",sub:"Local History, Made Public",g:8,subj:"Social Studies",grade:"Grade 8",
+ short:"A nearly 50-year Farmington tradition: eighth graders research a local history topic and create a public product connecting past to present.",
+ narrative:["A Farmington tradition for nearly 50 years, Project Paideia asks eighth graders to research, write, and create a public product on a local history topic of their choosing. In its latest form, students connect their topic to a modern person, event, or issue.","Students reflect on their growth as researchers throughout the process and creatively express that metacognition in their final products — from websites and documentaries to exhibits and performances — sharing their findings with a public audience."],
+ eqs:["Why did my local history topic matter then?","Why does it matter today, and why does it matter to me?"],
+ targets:["I can research a topic, evaluate sources, and organize information using effective note-making strategies.","I can argue the historical and contemporary significance of a local history topic.","I can inform a public audience about the events that shaped my community’s history."],
+ comps:[{n:"Empowered Learner",d:"Students take initiative as researchers, reflecting on and directing their own learning."}],
+ disp:["Initiative","Organization","Curiosity"],
+ relevance:"Research, argument, and public storytelling are the heart of work in history, media, and public service.",
+ careers:[{label:"Government & Public Service",roles:["Historian","Archivist","Policy Analyst"]},{label:"Communications & Media",roles:["Museum Curator","Documentary Producer","Journalist"]}],
+ quotes:[{t:"This project taught me that there’s a process for learning: preparing, doing, reflecting — and you have to do it all to do it well.",w:"Student, Grade 8"},{t:"I picked something I was really interested in, and the creation of my product was my favorite part. I had a lot of creative freedom over it.",w:"Student, Grade 8"}]},
+
+{slug:"spanish-book-talk",title:"Spanish Cultural Character Trait Book Talk",sub:"Reading for Values in Another Language",g:8,subj:"World Language",grade:"Grades 7–8 · Spanish",
+ short:"Students read a Spanish-language book and connect its characters to their school’s R.I.S.E. values.",
+ narrative:["Seventh and eighth-grade Spanish students chose a Spanish-language book in the library, then read both in class and at home, using a note-catcher to identify main ideas and collect meaningful Spanish vocabulary. Through ongoing class discussion, students refined their opinions and supported their evolving perspectives with thoughtful reasoning.","Students then built presentations highlighting the Spanish terms most central to their book’s theme, explaining their choices and connecting their main character to IAR’s R.I.S.E. values: Respect, Integrity, Service, and Empowerment."],
+ eqs:["How can analyzing Spanish literature reveal deeper insights about character and core values?","How can we use Spanish to analyze texts, express ideas, and evaluate characters?"],
+ targets:["I can present a Spanish cultural book, explaining its theme and main characters.","I can support my ideas with text evidence, connecting characters to our school’s values."],
+ comps:[{n:"Engaged Collaborator",d:"Students share insights and build on one another’s ideas through discussion."},{n:"Disciplined Thinker",d:"Students analyze text and reason from evidence to evaluate characters."}],
+ disp:["Effective Communication","Open-Mindedness","Integrity"],
+ relevance:"Reading critically in a second language builds bridges in education, translation, and global service.",
+ careers:[{label:"Global & Public Service",roles:["Translator / Interpreter","International Relations Specialist","Bilingual Social Worker"]},{label:"Education & Library",roles:["World Language Teacher","Librarian","Literacy Specialist"]}],
+ quotes:[{t:"It was really intriguing and there was never a dull moment in the book, so it kept me hooked.",w:"Student, Grades 7–8"},{t:"I liked connecting my book to the R.I.S.E. values and using examples from my own experience at IAR.",w:"Student, Grades 7–8"}]},
+
+{slug:"communities-k",title:"Communities Explorations in Kindergarten",sub:"Becoming a Good Citizen",g:0,subj:"Social Studies",grade:"Kindergarten",
+ short:"Kindergartners learn what it means to be a good citizen through field trips, guest speakers, and a food drive.",
+ narrative:["Kindergarten students explore what it means to be a good citizen in their own community. Through field trips to local businesses and visits from guest speakers — parents and local professionals who share their careers and talents — students learn how families, schools, and towns work together to support one another.","To put citizenship into action, some classes organized their own food drives in support of the Farmington Food Pantry, discovering that even the youngest learners can contribute to their community."],
+ eqs:["What makes someone a good citizen?","How do the people in our community help one another?"],
+ targets:["I can describe a good citizen.","I can be a good citizen in my community."],
+ comps:[{n:"Civic-Minded Contributor",d:"Even our youngest students contribute to their community through service and care for others."}],
+ disp:["Compassion","Service","Responsibility"],
+ relevance:"A sense of community and service grounds every helping and public-facing profession.",
+ careers:[{label:"Public & Community Service",roles:["Firefighter","Librarian","Town Worker"]},{label:"Helping Professions",roles:["Teacher","Nurse","Volunteer Coordinator"]}],
+ quotes:[]},
+
+{slug:"africa-diverse-continent",title:"Africa: A Diverse Continent",sub:"Mapping a Continent’s Diversity",g:6,subj:"Social Studies",grade:"Grade 6",
+ short:"Sixth graders become country experts to explore how Africa’s diversity shapes its global role.",
+ narrative:["Sixth graders at West Woods Upper Elementary took an immersive journey across Africa, exploring how the continent’s diverse geography shapes everything from local economies to vibrant cultural traditions. Each student became an expert on a specific country — researching its history, geography, and culture.","Students chose how to tell their country’s story: narrative storytelling, a museum exhibit, a piece of artwork, or an original creation, each accompanied by a written reflection. The goal was to build global fluency and help students see themselves as civic-minded contributors in an interdependent world."],
+ eqs:["What has been the impact of migration in and from Africa?","How does the diversity of Africa positively impact its role globally?"],
+ targets:["I can locate relevant and useful information from a variety of sources.","I can demonstrate an accurate understanding of the diversity of Africa."],
+ comps:[{n:"Empowered Learner",d:"Students research independently as knowledgeable, resourceful learners."},{n:"Civic-Minded Contributor",d:"Students build global fluency and cultural competence to contribute to a shared world."}],
+ disp:["Global Fluency","Cultural Competence","Curiosity"],
+ relevance:"Global fluency and cultural understanding are essential in diplomacy, business, journalism, and the sciences.",
+ careers:[{label:"Global & Public Service",roles:["Diplomat / Foreign Service Officer","International Aid Worker","Cultural Anthropologist"]},{label:"Communications & Media",roles:["Geographer","Museum Curator","Travel Writer"]}],
+ quotes:[{t:"I loved getting to create something to show what I learned about a new place!",w:"Student, Grade 6"},{t:"I learned that Africa was way bigger and more diverse than I thought!",w:"Student, Grade 6"}]},
+
+{slug:"growing-global-thinkers",title:"Growing Global Thinkers",sub:"Fifth Graders Explore the World",g:5,subj:"Social Studies",grade:"Grade 5",
+ short:"Fifth-grade ‘Ambassadors of Learning’ research a country and present at Westie’s World Expo.",
+ narrative:["Fifth-grade “Ambassadors of Learning” studied a country of their choosing, researching its geography, culture, and history using reliable sources and organized note-taking, and making sense of complex nonfiction along the way.","The unit culminated in Westie’s World Expo, where students greeted families and district leaders, walked them through the learning process, and presented their findings as websites or feature articles — responding thoughtfully to visitors’ questions as researchers and travel experts."],
+ eqs:["How does learning about other countries change the way we see our own?","How do researchers build and share understanding of a place?"],
+ targets:["I can research a country using reliable sources and organized notes.","I can make sense of complex nonfiction by identifying main ideas and new vocabulary.","I can develop and answer meaningful research questions."],
+ comps:[{n:"Empowered Learner",d:"Students take initiative as researchers, synthesizing information and sharing it publicly."}],
+ disp:["Curiosity","Resourcefulness","Organization"],
+ relevance:"Curiosity about the wider world drives careers in journalism, diplomacy, research, and beyond.",
+ careers:[{label:"Global & Public Service",roles:["Journalist","Diplomat","Travel Writer"]},{label:"Communications & Research",roles:["Geographer","Researcher","Editor"]}],
+ quotes:[{t:"It is important to learn about other countries to give us new perspectives — a different view of culture, customs, and ideas that help us advance through life together.",w:"Dylan G."},{t:"We should learn about other countries because not every country’s culture, history, or geography is the same. They are all unique.",w:"Graham Z."}]},
+
+{slug:"space-landers",title:"Engineering Space Landers",sub:"A Soft Landing on Mars",g:1,subj:"Science",grade:"Grade 1",
+ short:"First-grade engineers design landers to deliver an ‘astronaut’ safely to the surface of Mars.",
+ narrative:["First-grade engineers took on an out-of-this-world challenge: designing a landing craft that could safely deliver an “astronaut” — a ping-pong ball — to the surface of Mars without crashing. Using the Engineering Design Process, students researched spacecraft and explored air resistance by comparing how flat and crumpled paper fall.","To succeed, students applied strategic thinking to slow their craft’s fall and cushion its landing with materials like cotton balls, straws, and tissue paper. Teams tested their designs from increasing heights, revising as they learned."],
+ eqs:["How do engineers design a way for a lander to touch down softly and safely without crashing?"],
+ targets:["I can work as an engineer to design, build, and test a model space lander that lands an astronaut safely."],
+ comps:[{n:"Disciplined Thinker",d:"Students apply strategic thinking to design and improve their landers."},{n:"Engaged Collaborator",d:"Partners share the thinking, weigh choices, and test together."}],
+ disp:["Persistence","Creativity","Flexibility"],
+ relevance:"Designing, testing, and improving is the work of engineers in aerospace, robotics, and manufacturing.",
+ careers:[{label:"Aerospace",roles:["Aerospace Engineer","Mission Specialist","Spacecraft Designer"]},{label:"Engineering",roles:["Mechanical Engineer","Robotics Engineer","Materials Scientist"]}],
+ quotes:[{t:"My favorite thing is that you could test it and change your plan. I definitely changed mine — and it was fun dropping it to see if it worked!",w:"Student, Grade 1"},{t:"My favorite part was working with a partner because we both did the thinking. We decided which would be the best choice and then we tried it.",w:"Student, Grade 1"}]},
+
+{slug:"paleontology",title:"Paleontology: Fossils Tell of Earth’s Changes",sub:"Reading Clues from the Ancient Past",g:2,subj:"Science",grade:"Grade 2",
+ short:"Second graders become paleontologists, reasoning from fossil evidence to uncover Earth’s history.",
+ narrative:["Second graders became young paleontologists, applying strategic thinking to read clues from the ancient past. Through interactive read-alouds, students learned to reason from evidence, then examined the difference between body fossils — teeth and bones — and trace fossils like footprints and burrows, studying 3D models and imprints.","To deepen their understanding of how fossils form, students became creators, simulating the fossilization process by making their own cast, mold, and trace fossils. By synthesizing information from texts and hands-on investigation, they showed they could think flexibly and logically to uncover the mysteries of Earth’s history."],
+ eqs:["How can fossils help us solve the mysteries of the past?","How can we become paleontologists?"],
+ targets:["I can analyze and interpret data from fossils as evidence of what an organism looked like and how it behaved.","I can develop a scientific claim about a fossil and support it with logical reasoning and evidence."],
+ comps:[{n:"Disciplined Thinker",d:"Students reason with evidence, synthesize data, and connect concepts to uncover Earth’s history."}],
+ disp:["Logical Reasoning","Attention to Accuracy","Curiosity"],
+ relevance:"Reasoning from evidence is the foundation of every scientific and investigative career.",
+ careers:[{label:"Science & Research",roles:["Paleontologist","Geologist","Archaeologist"]},{label:"Museum & Education",roles:["Museum Curator","Science Educator","Lab Technician"]}],
+ quotes:[{t:"It’s so important to study fossils so we can learn about animals that used to live that we might not be able to otherwise!",w:"Student, Grade 2"},{t:"The best part was going around the tables and looking at the fossils — we got to see different creatures!",w:"Student, Grade 2"}]},
+
+{slug:"frogs",title:"Adaptations & the Wild World of Frogs",sub:"Thinking Like a Wildlife Biologist",g:3,subj:"Science",grade:"Grade 3",
+ short:"Third graders investigate how frogs’ adaptations help them survive, then transfer their skills to new habitats.",
+ narrative:["Third graders dove into the world of wildlife biology to explore the life cycles and adaptations of frogs. As empowered learners, they used their curiosity to generate “I wonder” questions, then built detailed 3D models of the frog life cycle — from egg to adult — and immersed themselves in informational mentor texts to build expertise and vocabulary.","Integrating scientific observation with research, students drafted their own informational pieces on how frog adaptations support survival. They then transferred those skills, selecting a global habitat and studying diverse animals to identify patterns in how physical and behavioral adaptations help species survive."],
+ eqs:["How can we act as wildlife biologists to investigate how a frog’s adaptations and life cycle help it survive?","How do experts build and share knowledge through research and writing?"],
+ targets:["I can investigate how a frog’s adaptations allow it to survive in its habitat.","I can research a habitat and explain how animals’ adaptations support survival."],
+ comps:[{n:"Empowered Learner",d:"Students follow their curiosity, asking questions and conducting research."},{n:"Disciplined Thinker",d:"Students reason with evidence and connect concepts across species and habitats."}],
+ disp:["Curiosity","Initiative","Logical Reasoning"],
+ relevance:"Curiosity and careful research drive the life sciences, conservation, and veterinary medicine.",
+ careers:[{label:"Life Sciences",roles:["Wildlife Biologist","Zoologist","Ecologist"]},{label:"Conservation",roles:["Conservation Scientist","Park Naturalist","Veterinarian"]}],
+ quotes:[{t:"I love being a wildlife biologist because I can study different animals and see their adaptations!",w:"Student, Grade 3"},{t:"My favorite part was building my organism and its habitat, because I got to choose what I wanted to do.",w:"Student, Grade 3"}]},
+
+{slug:"environmental-engineers",title:"Environmental Engineers",sub:"Designing a Landfill That Protects the Earth",g:4,subj:"Science",grade:"Grade 4",
+ short:"Fourth-grade teams design model landfills that contain waste and protect the Earth’s air, water, and soil.",
+ narrative:["As part of a science unit on matter — and specifically, trash — fourth-grade engineers tackled a real-world challenge: designing and building model landfills that protect the Earth from solid, liquid, and gas pollutants. Students learned the history of “open dumps” and how matter can impact the spheres of the Earth.","Using the engineering design process, teams built models that contained waste without leaking, drained “leachate” into collection systems, and even planned for methane gas venting. As engaged collaborators, students managed a $1,000 materials budget and refined their designs after rigorous testing — including a leachate drainage test and a shake test for structural integrity."],
+ eqs:["How can we work as engineers to design model landfills that protect the Earth from solid, liquid, and gas pollutants?"],
+ targets:["We can design a model landfill that meets the criteria and stays within the constraints.","We can build, test, evaluate, and improve our design."],
+ comps:[{n:"Engaged Collaborator",d:"Students work effectively and respectfully in teams to solve a shared problem."},{n:"Disciplined Thinker",d:"Students design, test, and refine their models using evidence."}],
+ disp:["Effective Communication","Personal Accountability","Persistence"],
+ relevance:"Protecting the environment through smart design is the work of environmental and civil engineers everywhere.",
+ careers:[{label:"Environment",roles:["Environmental Engineer","Conservation Scientist","Sustainability Specialist"]},{label:"Engineering & Public Works",roles:["Civil Engineer","Waste Management Specialist","Urban Planner"]}],
+ quotes:[{t:"I love engineering because you test your design and keep making it better until it works.",w:"Student, Grade 4"},{t:"Engineering projects are my favorite — I like how the teams are creative and design different ways to solve the same problem.",w:"Student, Grade 4"}]}
+];
+
+// derive band
+const BANDS=["Elementary School (K–4)","Upper Elementary School (5–6)","Middle School (7–8)","High School (9–12)"];
+function bandOf(g){ if(g<=4)return BANDS[0]; if(g<=6)return BANDS[1]; if(g<=8)return BANDS[2]; return BANDS[3]; }
+function bandShortOf(g){ if(g<=4)return "Elementary"; if(g<=6)return "Upper Elem."; if(g<=8)return "Middle"; return "High"; }
+ENTRIES.forEach((d,i)=>{ d.band=bandOf(d.g); d.bandShort=bandShortOf(d.g); d.idx=i; d.media=MEDIA[d.slug]||[]; });
+const SUBJECTS=[...new Set(ENTRIES.map(d=>d.subj))].sort();
+const state={q:"",sort:"featured",band:new Set(),comp:new Set(),subj:new Set()};
+
+function initials(t){const w=t.replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/).filter(Boolean);return ((w[0]?.[0]||"")+(w[1]?.[0]||"")).toUpperCase()||"GC";}
+function count(key,val){return ENTRIES.filter(d=> key==="comp"? d.comps.some(c=>c.n===val): d[key]===val).length;}
+function compNames(d){return d.comps.map(c=>c.n);}
+
+function optRow(host,label,key,checked,n){const l=document.createElement("label");l.className="opt";
+  l.innerHTML='<input type="checkbox" '+(checked?"checked":"")+'><span>'+label+'</span><span class="ct">'+n+'</span>';
+  l.querySelector("input").onchange=()=>{state[key].has(label)?state[key].delete(label):state[key].add(label);render();};host.appendChild(l);}
+function buildFacets(){
+  const hb=document.getElementById("f-band");hb.innerHTML="";BANDS.forEach(b=>optRow(hb,b,"band",state.band.has(b),count("band",b)));
+  const hc=document.getElementById("f-comp");hc.innerHTML="";COMP_ORDER.forEach(c=>optRow(hc,c,"comp",state.comp.has(c),count("comp",c)));
+  const hs=document.getElementById("f-subj");hs.innerHTML="";SUBJECTS.forEach(s=>optRow(hs,s,"subj",state.subj.has(s),count("subj",s)));
+}
+function passes(d){
+  if(state.band.size&&!state.band.has(d.band))return false;
+  if(state.subj.size&&!state.subj.has(d.subj))return false;
+  if(state.comp.size&&!compNames(d).some(c=>state.comp.has(c)))return false;
+  if(state.q){const hay=(d.title+" "+d.subj+" "+d.grade+" "+d.short+" "+compNames(d).join(" ")+" "+d.narrative.join(" ")).toLowerCase();
+    if(!hay.includes(state.q.toLowerCase()))return false;}
+  return true;
+}
+function sortList(a){a=[...a];
+  if(state.sort==="az")a.sort((x,y)=>x.title.localeCompare(y.title));
+  else if(state.sort==="grade")a.sort((x,y)=>x.g-y.g||x.title.localeCompare(y.title));
+  else if(state.sort==="subj")a.sort((x,y)=>x.subj.localeCompare(y.subj)||x.title.localeCompare(y.title));
+  else a.sort((x,y)=>(y.featured?1:0)-(x.featured?1:0)||x.title.localeCompare(y.title));
+  return a;}
+function cardHTML(d){const a=CC[d.comps[0].n]||"#990000";
+  const thumb = d.media.length
+    ? '<div class="thumb photo" style="background-image:url(\'media/'+d.media[0]+'\')"><span class="accent" style="background:'+a+'"></span><span class="lvl">'+d.bandShort+'</span></div>'
+    : '<div class="thumb"><span class="accent" style="background:'+a+'"></span><span class="lvl">'+d.bandShort+'</span><span class="mono" style="color:'+a+'">'+initials(d.title)+'</span></div>';
+  return thumb+
+    '<div class="cbody"><p class="subj">'+d.subj+'</p><h4>'+d.title+'</h4><p class="grade">'+d.grade+'</p><p class="desc">'+d.short+'</p>'+
+    '<div class="comps">'+compNames(d).map(c=>'<span>'+c+'</span>').join("")+'</div><div class="view">View full entry →</div></div>';}
+function renderFeatured(){const f=ENTRIES.find(d=>d.featured);const host=document.getElementById("feat");
+  if(!f||state.q||state.band.size||state.comp.size||state.subj.size){host.innerHTML="";return;}
+  const a=CC[f.comps[0].n];
+  const fimg = f.media.length
+    ? '<div class="img photo" style="background-image:url(\'media/'+f.media[0]+'\')"><span class="accent" style="background:'+a+'"></span></div>'
+    : '<div class="img"><span class="accent" style="background:'+a+'"></span><span class="mono" style="color:'+a+'">'+initials(f.title)+'</span></div>';
+  host.innerHTML='<div class="card" onclick="openDetail('+f.idx+')">'+fimg+
+    '<div class="txt"><p class="kick">Featured project</p><h2>'+f.title+'</h2><p class="g">'+f.subj+' · '+f.grade+'</p><p>'+f.short+'</p>'+
+    '<div class="comps">'+compNames(f).map(c=>'<span>'+c+'</span>').join("")+'</div></div></div>';}
+function renderActive(){const host=document.getElementById("active");host.innerHTML="";
+  const all=[...[...state.band].map(v=>["band",v]),...[...state.comp].map(v=>["comp",v]),...[...state.subj].map(v=>["subj",v])];
+  all.forEach(([k,v])=>{const s=document.createElement("span");s.className="ac";s.textContent=v;s.onclick=()=>{state[k].delete(v);render();};host.appendChild(s);});}
+function render(){buildFacets();renderFeatured();renderActive();
+  const out=sortList(ENTRIES.filter(passes));
+  document.getElementById("count").innerHTML="Showing <b>"+out.length+"</b> of "+ENTRIES.length+" projects";
+  const grid=document.getElementById("grid");grid.innerHTML="";
+  document.getElementById("empty").style.display=out.length?"none":"block";
+  out.forEach(d=>{const c=document.createElement("div");c.className="card";c.onclick=()=>openDetail(d.idx);c.innerHTML=cardHTML(d);grid.appendChild(c);});}
+
+function detailHTML(d){
+  let ph;
+  if(d.media.length){
+    ph='<div class="ph hero"><span class="tag">Hero</span><img src="media/'+d.media[0]+'" alt="'+d.title+'"></div>'+
+       d.media.slice(1).map(m=>'<div class="ph"><img src="media/'+m+'" alt=""></div>').join("");
+  } else {
+    ph=['<div class="ph hero"><span class="tag">Hero</span>Hero photo</div>','<div class="ph">Gallery photo</div>','<div class="ph">Gallery photo</div>','<div class="ph">Gallery photo</div>','<div class="ph">Gallery photo</div>'].join("");
+  }
+  const eq=d.eqs.map(q=>'<li>'+q+'</li>').join("");
+  const careers=d.careers.map(c=>'<div class="clu"><h3>'+c.label+'</h3><ul>'+c.roles.map(r=>'<li>'+r+'</li>').join("")+'</ul></div>').join("");
+  const targets=d.targets.map(t=>'<li>'+t+'</li>').join("");
+  const disp=d.disp.map(x=>'<span>'+x+'</span>').join("");
+  const comps=d.comps.map(c=>'<div class="comp"><b>'+c.n+':</b><p>'+c.d+'</p></div>').join("");
+  const narrative=d.narrative.map(p=>'<p>'+p+'</p>').join("");
+  let quotes="";
+  if(d.quotes.length){quotes='<section><h2 class="sec" style="margin-top:30px;">Student voices</h2><div class="quotes">'+
+    d.quotes.map(q=>'<div class="q">'+q.t+'<span>— '+q.w+'</span></div>').join("")+'</div>'+
+    '<p class="cap">▶ Video, when submitted, embeds here on the web; in the printed book it appears as a short link / QR code.</p></section>';}
+  return '<button class="back" onclick="goHome()">← Back to showcase</button><article class="sheet">'+
+    '<header class="banner"><p class="eyebrow">Empowering Global Citizens · 2025–26 Showcase</p><h1>'+d.title+'</h1>'+
+    (d.sub?'<p class="sub">'+d.sub+'</p>':'')+'<div><span class="grade">'+d.grade+'</span></div></header>'+
+    '<div class="dbody"><div class="lead"><section class="narrative"><h2 class="sec">Learning experience</h2>'+narrative+'</section>'+
+    '<aside class="eq"><h2 class="sec">Essential questions</h2><ol>'+eq+'</ol></aside></div>'+
+    '<div class="photos">'+ph+'</div><p class="cap">Image captions, credit, and alt text are carried per photo from the submission; print pulls the ~300 dpi originals.</p>'+
+    '<section class="careers"><div class="head"><div class="t">Learning is relevant today …</div><div class="m">… and tomorrow.</div></div>'+
+    '<div class="cg"><div class="relevance">'+d.relevance+'</div>'+careers+'</div></section>'+
+    '<div class="frame"><section class="targets"><h2 class="sec">Learning targets</h2><ul>'+targets+'</ul></section>'+
+    '<section><h2 class="sec">I’m learning to exhibit …</h2><div class="disp">'+disp+'</div></section></div>'+
+    '<section class="vogc"><div class="badge"><div class="ring">G</div><b>Vision of the Global Citizen</b></div>'+comps+'</section>'+
+    quotes+'</div></article>';
+}
+function openDetail(i){const d=ENTRIES[i];document.getElementById("detail").innerHTML=detailHTML(d);
+  document.getElementById("gallery").style.display="none";document.getElementById("detail").style.display="block";
+  location.hash=d.slug;window.scrollTo(0,0);}
+function goHome(){document.getElementById("detail").style.display="none";document.getElementById("gallery").style.display="block";
+  if(location.hash)history.replaceState(null,"",location.pathname);window.scrollTo(0,0);}
+function clearAll(){state.q="";state.band.clear();state.comp.clear();state.subj.clear();document.getElementById("q").value="";render();}
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;render();});
+window.addEventListener("DOMContentLoaded",()=>{render();
+  const h=location.hash.replace("#","");if(h){const e=ENTRIES.find(x=>x.slug===h);if(e)openDetail(e.idx);}});
+</script>
+</body>
+</html>
